@@ -49,3 +49,5 @@ jobs:
           else
             gh release create "v$version" "gde-lezhit-$version.apk" --target "$GITHUB_SHA" --title "Где лежит? $version" --generate-notes
           fi
+
+# Trigger signed build after secret setup
