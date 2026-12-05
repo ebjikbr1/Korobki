@@ -3,6 +3,6 @@ android {
  signingConfigs { release { if (System.getenv('ANDROID_KEYSTORE')) { storeFile file(System.getenv('ANDROID_KEYSTORE')); storePassword System.getenv('ANDROID_STORE_PASSWORD'); keyAlias System.getenv('ANDROID_KEY_ALIAS'); keyPassword System.getenv('ANDROID_KEY_PASSWORD') } } }
  buildTypes { release { signingConfig signingConfigs.release } }
  namespace 'ru.gdelezhit.app'; compileSdk 35
- defaultConfig { applicationId 'ru.gdelezhit.app'; minSdk 26; targetSdk 34; versionCode 116; versionName '0.1.16' }
+ defaultConfig { applicationId 'ru.gdelezhit.app'; minSdk 26; targetSdk 34; versionCode 117; versionName '0.1.17' }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.12.1'; implementation 'androidx.core:core:1.15.0' }
