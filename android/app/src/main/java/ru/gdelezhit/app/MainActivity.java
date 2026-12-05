@@ -1,5 +1,5 @@
 package ru.gdelezhit.app;
-import android.app.*;import android.os.*;import android.content.*;import android.net.Uri;import android.webkit.*;import android.util.Base64;import androidx.webkit.WebViewAssetLoader;import androidx.core.content.FileProvider;import java.io.*;import java.util.*;
+import android.app.*;import android.widget.Toast;import android.os.*;import android.content.*;import android.net.Uri;import android.webkit.*;import android.util.Base64;import androidx.webkit.WebViewAssetLoader;import androidx.core.content.FileProvider;import java.io.*;import java.util.*;
 public class MainActivity extends Activity {
  WebView web; ValueCallback<Uri[]> chooser; ArrayList<Uri> photos=new ArrayList<>(); String prompt="";
  @Override public void onCreate(Bundle b){super.onCreate(b);web=new WebView(this);setContentView(web);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(true);
