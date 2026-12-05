@@ -10,10 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-      ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -30,14 +27,17 @@ jobs:
           name: gde-lezhit-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: Build signed release
-        if: env.KEYSTORE_BASE64 != ''
+        if: env.SIGNING_BUNDLE != ''
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export ANDROID_STORE_PASSWORD="$(printf '%s' "$SIGNING_BUNDLE" | jq -er .password)"
+          export ANDROID_KEY_PASSWORD="$ANDROID_STORE_PASSWORD"
+          export ANDROID_KEY_ALIAS=korobki
+          printf '%s' "$SIGNING_BUNDLE" | jq -er .keystore | base64 -d > "$RUNNER_TEMP/release.jks"
           export ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
           gradle -p android assembleRelease
           rm -f "$ANDROID_KEYSTORE"
       - name: Publish signed APK
-        if: env.KEYSTORE_BASE64 != ''
+        if: env.SIGNING_BUNDLE != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
